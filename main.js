@@ -58,6 +58,7 @@
     intro.addEventListener('animationend', e => {
       if (e.target === intro && /^introLift/.test(e.animationName)) end();
     });
+    if (reduce) { setTimeout(end, 0); }
     setTimeout(open, 2400);   // el contenido empieza a animarse cuando el telón empieza a subir
     setTimeout(end, 5000);    // seguro: la intro nunca se queda trabada
   }
@@ -97,7 +98,9 @@
       obs.unobserve(en.target);
     });
   }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
-  const startReveal = () => $$('[data-reveal], [data-count], .draw:not(.hero__g)').forEach(el => io.observe(el));
+  const startReveal = () => $$('[data-reveal], [data-count], .draw:not(.hero__g)').forEach(el => {
+    if (reduce) { el.classList.add('in'); if (el.dataset.count) el.textContent = el.dataset.count; } else io.observe(el);
+  });
   if (hasIntro) document.addEventListener('intro:open', startReveal, { once: true }); else startReveal();
 
   /* ---------- Horarios del club (hora de Córdoba) ---------- */
@@ -241,10 +244,18 @@
       /* ----- Mosaico: revelado + filtros animados ----- */
       const grid = $('.gal__grid', g);
       if (grid) {
-        const gio = new IntersectionObserver((es, o) => es.forEach(en => {
-          if (en.isIntersecting) { en.target.classList.add('in'); o.unobserve(en.target); }
-        }), { threshold: .12 });
-        $$('.gal__item', grid).forEach((it, i) => { it.style.setProperty('--d', (i * .08) + 's'); gio.observe(it); });
+        /* Se observa el contenedor (no cada foto): una foto recortada con clip-path
+           nunca "intersecta", así que nunca se revelaba hasta tocar un filtro. */
+        const items = $$('.gal__item', grid);
+        items.forEach((it, i) => it.style.setProperty('--d', (i * .08) + 's'));
+        const showAll = () => items.forEach(it => it.classList.add('in'));
+        if (reduce || !('IntersectionObserver' in window)) showAll();
+        else {
+          const gio = new IntersectionObserver((es, o) => {
+            if (es.some(en => en.isIntersecting)) { showAll(); o.disconnect(); }
+          }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+          gio.observe(grid);
+        }
         const bar = $('.gal__filters', g);
         bar && bar.addEventListener('click', e => {
           const b = e.target.closest('.chip');
