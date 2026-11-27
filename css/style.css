@@ -1,3 +1,11 @@
+/* ============ Fuentes locales ============ */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/CormorantGaramond-Medium.woff') format('woff')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/CormorantGaramond-SemiBold.woff') format('woff')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url('../fonts/CormorantGaramond-MediumItalic.woff') format('woff')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/Jost-Regular.woff') format('woff')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/Jost-Medium.woff') format('woff')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/Jost-SemiBold.woff') format('woff')}
+
 /* ============ G PADEL — style.css (v2) ============ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
