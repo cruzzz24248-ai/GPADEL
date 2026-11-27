@@ -869,3 +869,16 @@ img[data-img="instalaciones/portada"]{object-position:50% 36%}
   .hero__media{flex:1 1 0;height:auto;min-height:clamp(200px,52vw,380px);overflow:hidden}
   .hero__media img{height:100%;width:100%;object-fit:cover}
 }
+
+/* ============ Verde del logo (#006837) solo en acentos ============
+   Los fondos grandes (pie, bandas, portadas internas) y el texto siguen
+   con el verde oscuro #1B4532 para mantener lectura y contraste. */
+:root{--logo-green:#006837;--logo-green-d:#00522c}
+.btn--green{background:var(--logo-green);box-shadow:0 12px 26px -12px var(--logo-green)}
+@media (hover:hover){.btn--green:hover{background:var(--logo-green-d)}}
+.chip[aria-pressed="true"]{background:var(--logo-green);border-color:var(--logo-green)}
+.dot--free{background:var(--logo-green)}
+#book{--sp:var(--logo-green)}
+.book__tick{background:var(--logo-green)}
+.duo .sport{border-top-color:var(--logo-green)}
+.hero__court{stroke:var(--logo-green)}
