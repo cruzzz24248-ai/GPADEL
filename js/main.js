@@ -171,7 +171,7 @@
     const lb = $('#lb');
     let list = [], cur = 0, show = () => {}, openFrom = () => {};
     if (lb) {
-      const box = $('.lb__ph', lb), img = $('img', lb), cap = $('#lbCap'), count = $('#lbCount');
+      const box = $('.lb__ph', lb), img = $('img', lb), count = $('#lbCount');
       img.onload = () => box.classList.remove('missing');
       img.onerror = () => box.classList.add('missing');
       show = (i, dir) => {
@@ -179,7 +179,7 @@
         const t = $('img', list[cur]);
         box.classList.toggle('missing', $('.ph', list[cur]).classList.contains('missing'));
         img.src = t.currentSrc || t.src; img.alt = t.alt;
-        cap.textContent = t.alt; count.textContent = `${cur + 1} / ${list.length}`;
+        count.textContent = `${cur + 1} / ${list.length}`;
         if (dir && !reduce) box.animate([{ opacity: 0, transform: `translateX(${dir * 40}px)` }, { opacity: 1, transform: 'none' }], { duration: 400, easing: EASE });
       };
       $('.lb__prev', lb).addEventListener('click', () => show(cur - 1, -1));
