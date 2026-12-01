@@ -7,7 +7,7 @@
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* Número de WhatsApp del club (formato internacional, sin + ni espacios) */
-  const WHATSAPP = '5490000000000';
+  const WHATSAPP = '5493513274077';
 
   /* ---------- Imágenes: data-img="carpeta/nombre" → img/carpeta/nombre.(webp|jpg|png…) ----------
      Ejemplos: data-img="padel/hero"      → img/padel/hero.webp
