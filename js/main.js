@@ -300,19 +300,14 @@
   initGalleries();
 
   /* ---------- Botón flotante de WhatsApp ---------- */
-  const fab = $('#fab'), hide = new Set();
-  let pastHero = false;
+  const fab = $('#fab');
+  /* Home: aparece al pasar el hero y se queda (no se oculta en ninguna otra sección).
+     Páginas internas: visible desde el principio, también sobre su hero. */
+  const isHome = !!$('#inicio');
   const fabUpdate = y => {
-    if (y !== undefined) pastHero = y > 520;
-    fab && fab.classList.toggle('show', pastHero && hide.size === 0);
+    if (fab && isHome) fab.classList.toggle('show', y > 520);
   };
-  if (fab) {
-    const fio = new IntersectionObserver(es => {
-      es.forEach(e => e.isIntersecting ? hide.add(e.target) : hide.delete(e.target));
-      fabUpdate();
-    });
-    $$('#reservar, .cta, .footer').forEach(el => fio.observe(el));
-  }
+  if (fab && !isHome) setTimeout(() => fab.classList.add('show'), 500);
 
   /* ---------- Header, progreso y parallax (un solo handler con rAF) ---------- */
   const header = $('.site-header'), progress = $('.progress');

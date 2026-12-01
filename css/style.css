@@ -217,12 +217,24 @@ b{font-weight:600;color:var(--ink)}
   opacity:0;transform:translateY(24px) scale(.7);pointer-events:none;
   transition:opacity .4s,transform .6s var(--ease),box-shadow .4s}
 .fab .i{width:1.7rem;height:1.7rem;stroke-width:1.6}
-.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab.show{opacity:1;transform:none;pointer-events:auto;animation:fabDrop 1.5s linear both}
 .fab.show:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 18px 34px -10px rgba(27,69,50,.6)}
 .fab.show:active{transform:scale(.94)}
 .fab::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--link);opacity:0;pointer-events:none}
 .fab.show::before{animation:fabRing 3.4s var(--ease) 1.2s infinite}
 .fab.show .i{animation:fabWiggle 7s ease-in-out 3s infinite}
+/* Entrada: cae desde arriba como una pelotita y rebota hasta quedarse quieta */
+@keyframes fabDrop{
+  0%{opacity:1;transform:translateY(-85vh);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  36%{opacity:1;transform:translateY(0) scale(1.14,.86);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  50%{transform:translateY(-84px) scale(.97,1.03);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  62%{transform:translateY(0) scale(1.09,.91);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  72%{transform:translateY(-32px) scale(.99,1.01);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  81%{transform:translateY(0) scale(1.05,.95);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  89%{transform:translateY(-10px);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  95%{transform:translateY(0) scale(1.02,.98)}
+  100%{opacity:1;transform:none}
+}
 @keyframes fabRing{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(1.55);opacity:0}}
 @keyframes fabWiggle{0%,90%,100%{transform:none}92.5%{transform:rotate(-12deg)}95%{transform:rotate(10deg)}97.5%{transform:rotate(-5deg)}}
 
@@ -808,7 +820,7 @@ body{background:var(--cream);color:var(--green)}
    se repetían miles de veces por segundo y parecían titilar. */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-iteration-count:1!important}
-  .fab.show::before,.fab.show .i,.hero__note i,.open-now::before,.where__map .pin,.chip.skel{animation:none!important}
+  .fab.show,.fab.show::before,.fab.show .i,.hero__note i,.open-now::before,.where__map .pin,.chip.skel{animation:none!important}
   .fab::before{display:none}
   .fab,.fab.show:hover,.fab.show:active{transition:none!important}
   .chip.skel{background:var(--band)}
