@@ -910,3 +910,12 @@ img[data-img="instalaciones/portada"]{object-position:50% 36%}
 #book:has(#sports [data-sport="Pickleball"][aria-pressed="true"]) .btn--green{background:var(--pk);box-shadow:0 12px 26px -12px var(--pk)}
 @media (hover:hover){#book:has(#sports [data-sport="Pickleball"][aria-pressed="true"]) .btn--green:hover{background:var(--pk-d)}}
 #book:has(#sports [data-sport="Pickleball"][aria-pressed="true"]) .book__tick{background:var(--pk)}
+
+/* Tarjetas "Seguí explorando": al tocar/pasar el mouse, solo la línea superior cambia al color opuesto */
+.explore__a{transition:transform .5s var(--ease),box-shadow .5s,border-top-color .35s var(--ease)}
+.explore__a:hover,.explore__a:active,.explore__a:focus-visible{border-color:var(--line);border-top-color:var(--h)}
+
+/* Botón de WhatsApp: se corre mientras está la sección de reserva */
+.fab.is-away,.fab.show.is-away{opacity:0;transform:translateY(24px) scale(.7);pointer-events:none}
+/* Celular: la "G" decorativa del CTA no pisa el título */
+@media (max-width:860px){.cta__g{top:1rem;right:1rem;width:40px;opacity:.35}}

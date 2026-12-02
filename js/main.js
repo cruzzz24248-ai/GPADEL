@@ -308,6 +308,11 @@
     if (fab && isHome) fab.classList.toggle('show', y > 520);
   };
   if (fab && !isHome) setTimeout(() => fab.classList.add('show'), 500);
+  /* Mientras se ve la sección de reserva (CTA) el botón flotante se esconde: no tapa el texto ni duplica el botón */
+  const ctaSec = $('.cta');
+  if (fab && ctaSec && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => fab.classList.toggle('is-away', e.isIntersecting), { threshold: 0.25 }).observe(ctaSec);
+  }
 
   /* ---------- Header, progreso y parallax (un solo handler con rAF) ---------- */
   const header = $('.site-header'), progress = $('.progress');
